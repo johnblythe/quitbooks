@@ -34,6 +34,7 @@
 - `qbo:compare` exits 2 when it couldn't compare (bad options, a file it can't read, a database error); mismatches still exit 1 and MATCH 0 (#11).
 - `qbo:compare` names the Neon endpoint (`ep-…`) of the database it read, so production and dev can be told apart (#11).
 - `qbo:compare` reads more real-world files: one re-saved in Excel (`Jan-26` headers, ` - ` zeros, `$ (12.00)` negatives), a first column that is blank on every line, the date stamp on its own line after Net Income, and summary rows such as `Net Income (Loss)`, which are cross-checked like the others (#11).
+- **Vitest capped at 2 workers and gated machine-wide (local only).** `vitest.gate.ts` lets 2 vitest runs go at once across all repos and queues the rest; workers per run drop from cores-1 to 2. No effect on CI.
 
 ### Fixed
 - `qbo:compare`: a refund inside a QuickBooks placeholder account (Uncategorized Expense) no longer shows as two false Inbox mismatches. The Inbox is now compared as one net amount per month (#11).
